@@ -1,0 +1,36 @@
+{% extends "admin_panel/base.html" %}
+
+{% block content %}
+<h4>Activity Logs for {{ patient.user.full_name }}</h4>
+
+<table class="striped highlight">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Doctor</th>
+            <th>Action</th>
+            <th>Metadata</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.actor.full_name }}</td>
+            <td>{{ log.get_action_display }}</td>
+            <td>{{ log.metadata }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="center">No logs found for this patient.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Back Button -->
+<br>
+<a href="{% url 'admin_patients' %}" class="btn grey">← Back to Patients</a>
+
+{% endblock %}

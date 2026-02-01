@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pharmacist Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+</head>
+
+<body class="grey lighten-4">
+
+    <nav class="blue-grey darken-3">
+        <div class="nav-wrapper container">
+            <span class="brand-logo" style="font-size: 20px;">{{ pharmacy.name }} — Prescriptions</span>
+            <ul class="right">
+                <li><a href="{% url 'pharmacist_logout' %}">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 30px;">
+
+        {% if messages %}
+        {% for m in messages %}
+        <div class="card-panel green lighten-4 green-text text-darken-4">{{ m }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <h5>Pending Prescriptions</h5>
+
+        <table class="striped highlight">
+            <thead>
+                <tr>
+                    <th>Rx ID</th>
+                    <th>Time</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Drugs</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for rx in prescriptions %}
+                <tr>
+                    <td>#{{ rx.id }}</td>
+                    <td>{{ rx.created_at }}</td>
+                    <td>{{ rx.patient.full_name }}</td>
+                    <td>{{ rx.doctor.full_name }}</td>
+                    <td>
+                        <ul style="margin:0;">
+                            {% for it in rx.items.all %}
+                            <li>{{ it.drug_name }} {% if it.dosage %}({{ it.dosage }}){% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td>
+                        <!-- POST (recommended) -->
+                        <form method="post" action="{% url 'pharmacist_dispense' rx.id %}" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn green">
+                                Dispensed
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="center grey-text">No pending prescriptions.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- NEW: Dispensed Log -->
+        <h5 style="margin-top: 40px;">Dispensed Log</h5>
+
+        <table class="striped highlight">
+            <thead>
+                <tr>
+                    <th>Rx ID</th>
+                    <th>Dispensed Time</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Drugs</th>
+                    <th>Dispensed By</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for rx in dispensed_prescriptions %}
+                <tr>
+                    <td>#{{ rx.id }}</td>
+                    <td>{{ rx.dispensed_at }}</td>
+                    <td>{{ rx.patient.full_name }}</td>
+                    <td>{{ rx.doctor.full_name }}</td>
+                    <td>
+                        <ul style="margin:0;">
+                            {% for it in rx.items.all %}
+                            <li>{{ it.drug_name }} {% if it.dosage %}({{ it.dosage }}){% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td>
+                        {% if rx.dispensed_by %}
+                        {{ rx.dispensed_by.email }}
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="center grey-text">No dispensed prescriptions yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block content %}
+<h2>Doctors</h2>
+
+<table class="table table-hover mt-3">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Specialization</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for doc in doctors %}
+    <tr>
+        <td>{{ doc.user.full_name }}</td>
+        <td>{{ doc.user.email }}</td>
+        <td>{{ doc.specialization }}</td>
+        <td>
+            <a href="{% url 'admin_edit_doctor' doc.user.id %}" class="btn btn-sm btn-warning">
+                Edit Profile
+            </a>
+            <!-- NOW ONLY THIS LINK IS USED -->
+            <a href="{% url 'doctor_activity_logs' doc.user.id %}" class="btn btn-sm btn-outline-primary">
+                View Activity Logs
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+
+<h4>Dashboard</h4>
+
+<div class="row">
+
+    <div class="col s12 m4">
+        <div class="card blue darken-2 white-text">
+            <div class="card-content">
+                <span class="card-title">Doctors</span>
+                <p style="font-size: 30px;">{{ doctor_count }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col s12 m4">
+        <div class="card teal darken-2 white-text">
+            <div class="card-content">
+                <span class="card-title">Patients</span>
+                <p style="font-size: 30px;">{{ patient_count }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col s12 m4">
+        <div class="card orange darken-2 white-text">
+            <div class="card-content">
+                <span class="card-title">Audit Logs</span>
+                <p style="font-size: 30px;">{{ log_count }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col s12 m4">
+        <div class="card purple darken-2 white-text">
+            <div class="card-content">
+                <span class="card-title">Blogs</span>
+                <p style="font-size: 30px;">{{ blog_count }}</p>
+                <a class="btn white purple-text text-darken-2" href="{% url 'admin_blogs' %}">Open</a>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+{% endblock %}

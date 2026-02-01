@@ -1,0 +1,99 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+
+<h4>Edit Doctor</h4>
+
+<div class="card" style="padding: 20px;">
+    {% if messages %}
+    {% for m in messages %}
+    <p class="{% if m.tags == 'success' %}green-text{% else %}red-text{% endif %}">{{ m }}</p>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-field">
+            <input type="text" name="full_name" value="{{ u.full_name }}" required>
+            <label class="active">Full Name</label>
+        </div>
+
+        <div class="input-field">
+            <input type="email" name="email" value="{{ u.email }}" required>
+            <label class="active">Email</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="specialization" value="{{ p.specialization|default_if_none:'' }}">
+            <label class="active">Specialization</label>
+        </div>
+
+    <div class="input-field">
+        <select name="gender">
+            <option value="" {% if not p.gender %}selected{% endif %}>Not set</option>
+    
+            <option value="M" {% if p.gender|default:'' == "M" %}selected{% endif %}>Male</option>
+            <option value="F" {% if p.gender|default:'' == "F" %}selected{% endif %}>Female</option>
+            <option value="O" {% if p.gender|default:'' == "O" %}selected{% endif %}>Other</option>
+        </select>
+        <label>Gender</label>
+    </div>
+
+
+
+
+        <div class="input-field">
+            <input type="date" name="date_of_birth" value="{{ p.date_of_birth|date:'Y-m-d' }}">
+            <label class="active">Date of Birth</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="phone_number" value="{{ p.phone_number|default_if_none:'' }}">
+            <label class="active">Phone Number</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="clinic_phone_number" value="{{ p.clinic_phone_number|default_if_none:'' }}">
+            <label class="active">Clinic Phone Number</label>
+        </div>
+
+        <div class="input-field">
+            <select name="clinic_address">
+                <option value="" selected>Choose governorate</option>
+                <option value="Damascus">Damascus</option>
+                <option value="Rif Dimashq">Rif Dimashq</option>
+                <option value="Aleppo">Aleppo</option>
+                <option value="Homs">Homs</option>
+                <option value="Hama">Hama</option>
+                <option value="Latakia">Latakia</option>
+                <option value="Tartus">Tartus</option>
+                <option value="Idlib">Idlib</option>
+                <option value="Deir ez-Zor">Deir ez-Zor</option>
+                <option value="Al-Hasakah">Al-Hasakah</option>
+                <option value="Raqqa">Raqqa</option>
+                <option value="Daraa">Daraa</option>
+                <option value="As-Suwayda">As-Suwayda</option>
+                <option value="Quneitra">Quneitra</option>
+            </select>
+            <label>Clinic Governorate</label>
+        </div>
+
+        <div class="input-field">
+            <textarea name="certifications"
+                class="materialize-textarea">{{ p.certifications|default_if_none:'' }}</textarea>
+            <label class="active">Certifications</label>
+        </div>
+
+        <button class="btn blue darken-2">Save</button>
+        <a href="{% url 'admin_doctors' %}" class="btn grey">Cancel</a>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var elems = document.querySelectorAll('select');
+        M.FormSelect.init(elems);
+    });
+</script>
+
+{% endblock %}

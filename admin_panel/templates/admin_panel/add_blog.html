@@ -1,0 +1,35 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+
+<h4>Add Blog Post</h4>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="input-field">
+        <input type="text" id="title" name="title" required>
+        <label for="title">Title</label>
+    </div>
+
+    <div class="input-field">
+        <textarea id="preview" name="preview" class="materialize-textarea"></textarea>
+        <label for="preview">Preview (optional)</label>
+    </div>
+
+    <div class="input-field">
+        <textarea id="body" name="body" class="materialize-textarea" required></textarea>
+        <label for="body">Body</label>
+    </div>
+
+    <p>
+        <label>
+            <input type="checkbox" name="is_published" checked />
+            <span>Published</span>
+        </label>
+    </p>
+
+    <button class="btn green" type="submit">Save</button>
+    <a class="btn grey" href="{% url 'admin_blogs' %}">Back</a>
+</form>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+
+<h4>Delete Blog</h4>
+
+<div class="card-panel red lighten-5 red-text text-darken-4">
+    Are you sure you want to delete: <b>{{ blog.title }}</b> ?
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <button class="btn red" type="submit">Yes, Delete</button>
+    <a class="btn grey" href="{% url 'admin_blogs' %}">Cancel</a>
+</form>
+
+{% endblock %}

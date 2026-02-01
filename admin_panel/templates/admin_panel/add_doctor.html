@@ -1,0 +1,97 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+
+<h4>Add Doctor</h4>
+
+<div class="card" style="padding: 20px;">
+
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-field">
+            <input type="text" name="full_name" required>
+            <label>Full Name</label>
+        </div>
+
+        <div class="input-field">
+            <input type="email" name="email" required>
+            <label>Email</label>
+        </div>
+
+        <div class="input-field">
+            <input type="password" name="password" required>
+            <label>Temporary Password</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="specialization">
+            <label>Specialization</label>
+        </div>
+
+        <!-- Gender -->
+        <div class="input-field">
+            <select name="gender">
+                <option value="" selected>Not set</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="O">Other</option>
+            </select>
+            <label>Gender</label>
+        </div>
+
+        <div class="input-field">
+            <input type="date" name="date_of_birth">
+            <label class="active">Date of Birth</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="phone_number">
+            <label>Phone Number</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="clinic_phone_number">
+            <label>Clinic Phone Number</label>
+        </div>
+
+        <!-- ✅ Doctor Location (Syrian Governorates) -->
+        <div class="input-field">
+            <select name="clinic_address">
+                <option value="" selected>Choose governorate</option>
+                <option value="Damascus">Damascus</option>
+                <option value="Rif Dimashq">Rif Dimashq</option>
+                <option value="Aleppo">Aleppo</option>
+                <option value="Homs">Homs</option>
+                <option value="Hama">Hama</option>
+                <option value="Latakia">Latakia</option>
+                <option value="Tartus">Tartus</option>
+                <option value="Idlib">Idlib</option>
+                <option value="Deir ez-Zor">Deir ez-Zor</option>
+                <option value="Al-Hasakah">Al-Hasakah</option>
+                <option value="Raqqa">Raqqa</option>
+                <option value="Daraa">Daraa</option>
+                <option value="As-Suwayda">As-Suwayda</option>
+                <option value="Quneitra">Quneitra</option>
+            </select>
+            <label>Clinic Governorate</label>
+        </div>
+
+        <div class="input-field">
+            <textarea name="certifications" class="materialize-textarea"></textarea>
+            <label>Certifications</label>
+        </div>
+
+        <button class="btn blue darken-2">Create Doctor</button>
+        <a href="{% url 'admin_doctors' %}" class="btn grey">Cancel</a>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var elems = document.querySelectorAll('select');
+        M.FormSelect.init(elems);
+    });
+</script>
+
+{% endblock %}

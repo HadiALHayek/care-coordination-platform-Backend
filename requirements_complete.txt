@@ -1,0 +1,54 @@
+# Complete Requirements File
+# This includes all dependencies used in the project
+
+# Core Django Framework
+asgiref==3.10.0
+Django==5.2.8
+djangorestframework==3.16.1
+sqlparse==0.5.3
+
+# Database
+# Note: PostgreSQL adapter (psycopg2 or psycopg2-binary) should be added
+# psycopg2-binary==2.9.9  # Uncomment if using PostgreSQL
+
+# Image Processing
+pillow==12.0.0
+opencv-python>=4.8.0  # For cv2 (OpenCV)
+
+# Scientific Computing
+numpy>=1.24.0  # For numerical operations
+
+# Machine Learning
+tensorflow>=2.13.0  # For Keras model loading and inference
+
+# PDF Generation
+reportlab>=4.0.0  # For PDF report generation
+fpdf2==2.8.5  # Alternative PDF library (if used)
+
+# HTTP Client
+requests>=2.31.0  # For HTTP requests to AI service
+urllib3>=2.0.0  # HTTP client library (dependency of requests)
+
+# FastAPI & ASGI Server
+fastapi>=0.104.0  # For AI service API
+uvicorn[standard]>=0.24.0  # ASGI server for FastAPI
+python-multipart>=0.0.6  # For file uploads in FastAPI
+
+# Security
+defusedxml==0.7.1
+
+# Font Tools (dependency of reportlab)
+fonttools==4.60.1
+
+# Optional: Development Tools
+# Uncomment if needed for development
+# ipython>=8.0.0  # Enhanced Python shell
+# django-debug-toolbar>=4.2.0  # Debug toolbar
+# pytest>=7.4.0  # Testing framework
+# pytest-django>=4.7.0  # Django testing plugin
+
+# Optional: Production Tools
+# gunicorn>=21.2.0  # Production WSGI server
+# whitenoise>=6.6.0  # Static file serving
+# django-cors-headers>=4.3.0  # CORS handling (if needed for frontend)
+

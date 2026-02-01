@@ -1,0 +1,23 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block content %}
+<h2>Activity Logs for {{ doctor.full_name }}</h2>
+
+<table class="table table-striped mt-3">
+    <tr>
+        <th>Time</th>
+        <th>Patient</th>
+        <th>Action</th>
+        <th>Details</th>
+    </tr>
+
+    {% for log in logs %}
+    <tr>
+        <td>{{ log.timestamp }}</td>
+        <td>{{ log.patient.full_name }}</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.metadata }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

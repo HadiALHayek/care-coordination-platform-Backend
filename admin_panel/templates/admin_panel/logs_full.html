@@ -1,0 +1,84 @@
+{% extends "admin_panel/base.html" %}
+
+{% block content %}
+<h4>Audit Logs</h4>
+
+<div class="card" style="padding: 20px;">
+    <form method="GET">
+
+        <div class="row">
+            <!-- Search -->
+            <div class="col s12 m4">
+                <input type="text" name="q" placeholder="Search metadata or action" value="{{ request.GET.q }}">
+            </div>
+
+            <!-- Action Filter -->
+            <div class="col s12 m3">
+                {% with current_action=request.GET.action %}
+                <select name="action" class="browser-default">
+                    <option value="">All Actions</option>
+
+                    {% for key, label in action_choices %}
+                    <option value="{{ key }}" {% if current_action == key %} selected {% endif %}>
+                        {{ label }}
+                    </option>
+                    {% endfor %}
+                </select>
+                {% endwith %}
+            </div>
+
+            <!-- Doctor Filter -->
+            <div class="col s6 m2">
+                <input type="number" name="doctor_id" placeholder="Doctor ID" value="{{ request.GET.doctor_id }}">
+            </div>
+
+            <!-- Patient Filter -->
+            <div class="col s6 m2">
+                <input type="number" name="patient_id" placeholder="Patient ID" value="{{ request.GET.patient_id }}">
+            </div>
+
+            <div class="col s12 m2" style="margin-top: 10px;">
+                <button class="btn blue darken-2" style="width: 100%;">Filter</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<table class="striped highlight">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Patient</th>
+            <th>Action</th>
+            <th>Metadata</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.timestamp }}</td>
+            <td>{{ log.actor.full_name }}</td>
+            <td>{{ log.patient.full_name }}</td>
+            <td>{{ log.get_action_display }}</td>
+            <td>{{ log.metadata }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="center" style="margin-top: 20px;">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{{ query_params }}" class="btn blue">Previous</a>
+    {% endif %}
+
+    <span class="btn grey darken-3">{{ page_obj.number }}</span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{{ query_params }}" class="btn blue">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}

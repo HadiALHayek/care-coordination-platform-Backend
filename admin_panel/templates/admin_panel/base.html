@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mediscan Admin</title>
+
+    <!-- MaterializeCSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <!-- Google Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f5f5;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #263238;
+            padding-top: 30px;
+        }
+
+        .sidebar a {
+            color: white;
+            padding: 15px 25px;
+            display: block;
+            font-size: 16px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .nav-title {
+            font-weight: 600;
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="nav-title">Mediscan Admin</div>
+
+        <a href="{% url 'admin_dashboard' %}"><i class="material-icons left">dashboard</i> Dashboard</a>
+        <a href="{% url 'admin_doctors' %}"><i class="material-icons left">medical_services</i> Doctors</a>
+        <a href="{% url 'admin_patients' %}"><i class="material-icons left">people</i> Patients</a>
+        <a href="{% url 'audit_logs_full' %}">
+            <i class="material-icons left">list</i> Audit Logs
+        </a>
+        <a href="{% url 'admin_add_doctor' %}">
+            <i class="material-icons left">person_add</i> Add Doctor
+        </a>
+        
+        <a href="{% url 'admin_add_pharmacist' %}">
+            <i class="material-icons left">local_pharmacy</i> Add Pharmacist
+        </a>
+
+
+        <a href="{% url 'admin_logout' %}"><i class="material-icons left">exit_to_app</i> Logout</a>
+    </div>
+
+    <!-- MAIN PAGE CONTENT -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+</body>
+
+</html>

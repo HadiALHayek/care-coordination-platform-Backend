@@ -1,0 +1,56 @@
+{% extends "admin_panel/base.html" %}
+{% block content %}
+
+<h4>Add Pharmacist</h4>
+
+<div class="card" style="padding: 20px;">
+    {% if messages %}
+    {% for m in messages %}
+    <p class="{% if m.tags == 'success' %}green-text{% else %}red-text{% endif %}">{{ m }}</p>
+    {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-field">
+            <input type="text" name="full_name" required>
+            <label>Full Name</label>
+        </div>
+
+        <div class="input-field">
+            <input type="email" name="email" required>
+            <label>Email</label>
+        </div>
+
+        <div class="input-field">
+            <input type="password" name="password" required>
+            <label>Temporary Password</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="pharmacy_name">
+            <label>Pharmacy Name</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="license_number">
+            <label>License Number</label>
+        </div>
+
+        <div class="input-field">
+            <input type="text" name="phone_number">
+            <label>Phone Number</label>
+        </div>
+
+        <div class="input-field">
+            <textarea class="materialize-textarea" name="address"></textarea>
+            <label>Address</label>
+        </div>
+
+        <button class="btn blue darken-2">Create Pharmacist</button>
+        <a href="{% url 'admin_dashboard' %}" class="btn grey">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}
